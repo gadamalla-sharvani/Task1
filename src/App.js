@@ -1,23 +1,41 @@
-import logo from './logo.svg';
-import './App.css';
+
+import React, { useState } from "react";
+import EmployeeList from "./components/EmployeeList";
+import EmployeeForm from "./components/EmployeeForm";
+import "./App.css";
 
 function App() {
+
+  const [selectedEmployee, setSelectedEmployee] = useState(null);
+  const [refresh, setRefresh] = useState(false);
+
+  const editEmployee = (emp) => {
+    setSelectedEmployee(emp);
+  };
+
+  const reload = () => {
+    setRefresh(!refresh);
+    setSelectedEmployee(null);
+  };
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+
+      <h1> Employee Management System</h1>
+
+      <div className="container">
+        <div className="form-container">
+          <EmployeeForm
+            selectedEmployee={selectedEmployee}
+            refresh={reload}
+          />
+        </div>
+
+        <div className="list-container">
+          <EmployeeList editEmployee={editEmployee} refreshTrigger={refresh} />
+        </div>
+      </div>
+
     </div>
   );
 }
